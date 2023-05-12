@@ -5,7 +5,9 @@
 * [Context](https://github.com/ARS-toscana/Cube/wiki#context)
 * [Purpose](https://github.com/ARS-toscana/Cube/wiki#purpose)
 * [Structure of input data](https://github.com/ARS-toscana/Cube/wiki#structure-of-input-data)
+* [Structure of output data](https://github.com/ARS-toscana/Cube/wiki#structure-of-output-data)
 * [Arguments of the function](https://github.com/ARS-toscana/Cube/wiki#arguments-of-the-function)
+* [Examples](https://github.com/ARS-toscana/Cube/wiki#examples)
 
 
 
@@ -25,6 +27,10 @@ This function is designed to aggregate numeric data over all combinations of lev
 
 ...
 
+## Structure of output data
+
+...
+
 ## Arguments of the function
 
 ```
@@ -38,4 +44,4 @@ output <- Cube(dataframe = input,
 
 ...
 
-## Test examples
+## Examples
