@@ -30,11 +30,31 @@ Indicators of the levels of aggregation are added to the output data set.
 
 The input dataset contains two types of columns
 * minimum level of each dimension
-* numeric variables to be added up
+* numerical variables to be added up
 
-The hierarchy of each dimension may be specified in the data as well, otherwise it may be specified in a separate dataset of list of list. As an example
+The hierarchy of each dimension may be specified in the data as well, otherwise it may be specified in a separate dataset of list of list. In this example, we have one numerical variable; N, and three dimensions: Location, Year, and Gender.
 
+| N   | Location  | Year | Gender |
+|-----|-----------|------|--------|
+| 15  | New York  | 2020 | F      |
+| 31  | New York  | 2020 | M      |
+| 73  | New York  | 2021 | F      |
+| 42  | New York  | 2021 | M      |
+| 21  | Toronto   | 2020 | F      |
+| 12  | Toronto   | 2020 | M      |
+| 23  | Toronto   | 2021 | F      |
+| 98  | Toronto   | 2021 | M      |
+| 35  | Paris     | 2020 | F      |
+| 43  | Paris     | 2020 | M      |
+| 21  | Paris     | 2021 | F      |
+| 87  | Paris     | 2021 | M      |
+We must specify the hyerarchy for the three dimensions. 
 
+The first dimension is Geography and has three levels. The minimum level is stored in the dataset in the variable Location. The second level is called 'Country' and has three values: Canada, US and France. The values of Location are assigned to Country as follows: Country[['Canada']] = c('Toronto'); Country[['US']] = c('New York'); Country[['France']] = c('Paris'). The third level is 'Continent' and has two values: North America and Europe, and assignement is as follows: Continent[['North America']] = c('Canada','US'), Continent[['Europe']] = c('France').
+
+The second dimension is CalendarTime and has two levels.  The minimum level is stored in the dataset in the variable Year. The second level is called 'FiveYearPeriod', and includes one value: 2020-2021.
+
+The Third dimension is Gender and has two levels.  The minimum level is stored in the dataset in a variable with the sam ename as the dimenion, Gender. The second level is called 'AllGenders' and includes one value: All.
 
 ## Structure of output data
 
