@@ -21,11 +21,20 @@ This function is designed to aggregate numeric data over all combinations of lev
 
 ## Purpose
 
-...
+Cube takes as input a dataset with observations labelled with a combination of the minimum levels of a set of predefined dimensions. Dimensions may be numeric or character variables. The function adds up specified numeric columns over all permutations of all levels of the dimensions, thus generating partial sums.
+
+Indicators of the levels of aggregation are added to the output data set.
+
 
 ## Structure of input data
 
-...
+The input dataset contains two types of columns
+* minimum level of each dimension
+* numeric variables to be added up
+
+The hierarchy of each dimension may be specified in the data as well, otherwise it may be specified in a separate dataset of list of list. As an example
+
+
 
 ## Structure of output data
 
