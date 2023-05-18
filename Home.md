@@ -48,7 +48,8 @@ The hierarchy of each dimension may be specified in the data as well, otherwise 
 | 43  | Paris     | 2020 | M      |
 | 21  | Paris     | 2021 | F      |
 | 87  | Paris     | 2021 | M      |
-We must specify the hyerarchy for the three dimensions. 
+
+We must specify the hyerarchy for the three dimensions.
 
 The first dimension is Geography and has three levels. The minimum level is stored in the dataset in the variable Location. The second level is called 'Country' and has three values: Canada, US and France. The values of Location are assigned to Country as follows: 
 ```
