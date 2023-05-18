@@ -69,6 +69,16 @@ The Third dimension is Gender and has two levels.  The minimum level is stored i
 
 ...
 
+## Notes
+
+...
+
+When a dimension has its levels stored in the dataset, the function will check that the levels do form indeed a dimension, that is, that each value of one dimension is uniquely assigned to one value in the next dimension. If this is not the case, the function will throw an error "The assigned dimension XXXX is not a dimensione, because values YYYYY of the level ZZZZ are not usinquely assigned to one value in the next level WWWW".
+
+The user may want to specify how the values of a specific  level should be ordered in the output, and possibly have the function generate a corresponding numeric variable incorporating such ordering. This will be assigned ...
+...
+
+
 ## Arguments of the function
 
 ```
@@ -82,10 +92,4 @@ output <- Cube(dataframe = input,
 
 ...
 
-## Notes
-
-...
-
-When a dimension has its levels stored in the dataset, the function will check that the levels do form indeed a dimension, that is, that each value of one dimension is uniquely assigned to one value in the next dimension. If this is not the case, the function will throw an error "The assigned dimension XXXXX is not a dimensione, because values YYYYY of the level ZZZZ are not usinquely assigned to one value in the next level WWWW".
-...
 ## Examples
