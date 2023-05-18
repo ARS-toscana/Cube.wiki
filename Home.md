@@ -59,7 +59,7 @@ Country[['France']] = c('Paris')
 The third level is 'Continent' and has two values: North America and Europe, and assignement is as follows: 
 ```
 Continent[['North America']] = c('Canada','US')
-Continent[['Europe']] = c('France').
+Continent[['Europe']] = c('France')
 ```
 The second dimension is CalendarTime and has two levels.  The minimum level is stored in the dataset in the variable Year. The second level is called 'FiveYearPeriod', and includes one value: 2020-2021.
 
