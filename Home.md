@@ -51,6 +51,8 @@ The hierarchy of each dimension may be specified in the data as well, otherwise 
 
 We must specify the hyerarchy for the three dimensions.
 
+<i>Geography</i>
+
 The first dimension is Geography and has three levels. The minimum level is stored in the dataset in the variable Location. The second level is called 'Country' and has three values: Canada, US and France. The values of Location are assigned to Country as follows: 
 ```
 Country[['Canada']] = c('Toronto')
@@ -62,7 +64,12 @@ The third level is 'Continent' and has two values: North America and Europe, and
 Continent[['North America']] = c('Canada','US')
 Continent[['Europe']] = c('France')
 ```
+
+<i>Calendar Time</i>
+
 The second dimension is CalendarTime and has two levels.  The minimum level is stored in the dataset in the variable Year. The second level is called 'FiveYearPeriod', and includes one value: 2020-2021.
+
+<i>Gender</i>
 
 The Third dimension is Gender and has two levels.  The minimum level is stored in the dataset in a variable with the same name as the dimension, Gender. The second level is called 'AllGenders' and includes one value: All.
 
