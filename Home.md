@@ -55,7 +55,6 @@ The first dimension is Geography and has three levels. The minimum level is stor
 Country[['Canada']] = c('Toronto')
 Country[['US']] = c('New York')
 Country[['France']] = c('Paris')
-
 ``` 
 The third level is 'Continent' and has two values: North America and Europe, and assignement is as follows: 
 ```
