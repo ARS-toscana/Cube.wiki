@@ -34,21 +34,6 @@ The input dataset contains two types of columns
 
 The hierarchy of each dimension may be specified in the data as well, otherwise it may be specified in a separate dataset of list of list. In this example, we have one numerical variable; N, and three dimensions: Geography, Calendar Time, and Gender.
 
-| N   | Location  | Year | Gender |
-|-----|-----------|------|--------|
-| 15  | New York  | 2020 | F      |
-| 31  | New York  | 2020 | M      |
-| 73  | New York  | 2021 | F      |
-| 42  | New York  | 2021 | M      |
-| 21  | Toronto   | 2020 | F      |
-| 12  | Toronto   | 2020 | M      |
-| 23  | Toronto   | 2021 | F      |
-| 98  | Toronto   | 2021 | M      |
-| 35  | Paris     | 2020 | F      |
-| 43  | Paris     | 2020 | M      |
-| 21  | Paris     | 2021 | F      |
-| 87  | Paris     | 2021 | M      |
-
 | N   | Location  | Country | Continent | Year |  Gender |
 |-----|-----------|------|------|------|--------|
 | 15  | New York  | US | North America | 2020 | F      |
@@ -69,25 +54,16 @@ We must specify the hyerarchy for the three dimensions.
 
 <i>Geography</i>
 
-The first dimension is Geography and has three levels. The minimum level is stored in the dataset in the variable Location. The second level is called 'Country' and has three values: Canada, US and France. The values of Location are assigned to Country as follows: 
-```
-Country[['Canada']] = c('Toronto')
-Country[['US']] = c('New York')
-Country[['France']] = c('Paris')
-``` 
-The third level is 'Continent' and has two values: North America and Europe, and assignement is as follows: 
-```
-Continent[['North America']] = c('Canada','US')
-Continent[['Europe']] = c('France')
-```
+The first dimension is Geography, it is a categorical variable, and has three levels. The minimum level is stored in the dataset in the variable Location. The second level is stored in the dataset in the variable Country and has three values: Canada, US and France. 
+The third level is stored in the variable Continent and has two values: North America and Europe
 
 <i>Calendar Time</i>
 
-The second dimension is CalendarTime and has two levels.  The minimum level is stored in the dataset in the variable Year. The second level is called 'FiveYearPeriod', and includes one value: 2020-2021.
+The second dimension is CalendarTime, it is a numeric variable and has two levels.  The minimum level is stored in the dataset in the variable Year. The second level is to be called 'FiveYearPeriod', and includes one value: 2020-2025. This dimension is not stored in the dataset, but must be assigned with a rule that establishes the intervals to categorise the numerical variable Year.
 
 <i>Gender</i>
 
-The Third dimension is Gender and has two levels.  The minimum level is stored in the dataset in a variable with the same name as the dimension, Gender. The second level is called 'AllGenders' and includes one value: All.
+The Third dimension is Gender and has two levels.  The minimum level is stored in the dataset in a variable with the same name as the dimension, Gender. The second level is called 'AllGenders' and includes one value: All. Tis can be assigned by specifying tha the second and highest levels includes all the value of the minum level.
 
 ## Structure of output data
 
@@ -106,4 +82,10 @@ output <- Cube(dataframe = input,
 
 ...
 
+## Notes
+
+...
+
+When a dimension has its levels stored in the dataset, the function will check that the levels do form indeed a dimension, that is, that each value of one dimension is uniquely assigned to one value in the next dimension. If this is not the case, the function will throw an error "The assigned dimension XXXXX is not a dimensione, because values YYYYY of the level ZZZZ are not usinquely assigned to one value in the next level WWWW".
+...
 ## Examples
