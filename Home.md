@@ -21,7 +21,7 @@ This function is designed to aggregate numeric data over all combinations of lev
 
 ## Purpose
 
-Cube takes as input a dataset with observations labelled with a combination of the minimum levels of a set of predefined dimensions. Dimensions may be numeric or character variables. The function adds up specified numeric columns over all permutations of all levels of the dimensions, thus generating partial sums.
+Cube takes as input a dataset with observations labelled with a combination of the minimum levels of a set of predefined dimensions. Dimensions may be numeric or character variables. The function applies summary statistics (sum, mean, ...) to specified numeric columns. Summary statistics are computed over all the permutations of all levels of the dimensions, thus generating partial statistics.
 
 Indicators of the levels of aggregation are added to the output data set.
 
@@ -50,7 +50,7 @@ The hierarchy of each dimension may be specified in the data as well, otherwise 
 | 87  | Paris     | France | Europe | 2021 | M      |
 
 
-We must specify the hyerarchy for the three dimensions.
+We must specify the hierarchy for the three dimensions.
 
 <i>Geography</i>
 
@@ -75,7 +75,7 @@ The Third dimension is Gender and has two levels.  The minimum level is stored i
 
 When a dimension has its levels stored in the dataset, the function will check that the levels do form indeed a dimension, that is, that each value of one dimension is uniquely assigned to one value in the next dimension. If this is not the case, the function will throw an error "The assigned dimension XXXX is not a dimensione, because values YYYYY of the level ZZZZ are not usinquely assigned to one value in the next level WWWW".
 
-The user may want to specify how the values of a specific  level should be ordered in the output, and possibly have the function generate a corresponding numeric variable incorporating such ordering. This will be assigned ...
+The user may want to specify how the values of a specific  level should be ordered in the output, and possibly have the function generate a corresponding numeric or string variable incorporating such ordering. This will be assigned ...
 ...
 
 
