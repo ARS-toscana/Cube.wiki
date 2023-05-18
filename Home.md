@@ -32,7 +32,7 @@ The input dataset contains two types of columns
 * minimum level of each dimension
 * numerical variables to be added up
 
-The hierarchy of each dimension may be specified in the data as well, otherwise it may be specified in a separate dataset of list of list. In this example, we have one numerical variable; N, and three dimensions: Location, Year, and Gender.
+The hierarchy of each dimension may be specified in the data as well, otherwise it may be specified in a separate dataset of list of list. In this example, we have one numerical variable; N, and three dimensions: Geography, Calendar Time, and Gender.
 
 | N   | Location  | Year | Gender |
 |-----|-----------|------|--------|
@@ -48,6 +48,22 @@ The hierarchy of each dimension may be specified in the data as well, otherwise 
 | 43  | Paris     | 2020 | M      |
 | 21  | Paris     | 2021 | F      |
 | 87  | Paris     | 2021 | M      |
+
+| N   | Location  | Country | Continent | Year |  Gender |
+|-----|-----------|------|------|------|--------|
+| 15  | New York  | US | North America | 2020 | F      |
+| 31  | New York  | US | North America | 2020 | M      |
+| 73  | New York  | US | North America | 2021 | F      |
+| 42  | New York  | US | North America | 2021 | M      |
+| 21  | Toronto   | Canada | North America | 2020 | F      |
+| 12  | Toronto   | Canada | North America | 2020 | M      |
+| 23  | Toronto   | Canada | North America | 2021 | F      |
+| 98  | Toronto   | Canada | North America | 2021 | M      |
+| 35  | Paris     | France | Europe | 2020 | F      |
+| 43  | Paris     | France | Europe | 2020 | M      |
+| 21  | Paris     | France | Europe | 2021 | F      |
+| 87  | Paris     | France | Europe | 2021 | M      |
+
 
 We must specify the hyerarchy for the three dimensions.
 
