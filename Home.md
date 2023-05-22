@@ -13,13 +13,13 @@
 
 The term ‘cube’ refers to the notion of  [OLAP cube](https://en.wikipedia.org/wiki/OLAP_cube). ‘OLAP’ is the acronym of On-Line Analytical Processing. In this context, a _dimension_ is a set of variables in hierarchical order. The set of variables in a dimension are called its <i>levels</i>. For instance, a geographical dimension can contain 3 levels: city, country, continent; the dimension of “age” may contain 4 levels: age, age bands of 5 years, age bands of  10 years, all ages; the gender dimension contains two levels: genders separated, and all genders. In this example, the minimum level of each dimension is captured by a corresponding variable, and each of the dimensions has associated as many variables as their levels.
 
-This function is designed to aggregate numeric data over all combinations of levels of dimensions
+This function is designed to aggregate numeric data, with summary statistics, over all combinations of levels of dimensions
 
 ## Purpose
 
 Cube takes as input a dataset with observations labelled with a combination of the minimum levels of a set of predefined dimensions. Dimensions may be numeric or character variables. The function applies summary statistics (sum, mean, ...) to specified numeric columns. Summary statistics are computed over all the permutations of all levels of the dimensions, thus generating partial statistics.
 
-Indicators of the levels of aggregation are added to the output data set.
+The output dataset also contains indicators of the levels of aggregation of each dimension.
 
 
 ## Structure of input data
