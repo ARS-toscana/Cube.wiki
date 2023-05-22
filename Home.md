@@ -11,7 +11,7 @@
 
 ## Context
 
-The term ‘cube’ refers to the notion of  [OLAP cube](https://en.wikipedia.org/wiki/OLAP_cube). ‘OLAP’ is the acronym of On-Line Analytical Processing. In this context, a _dimension_ is a set of variables in hierarchical order. The set of variables in a dimension are called its <i>levels</i>. For instance, the dimension of “age” may contain 4 levels: age, age bands of 5 years, age bands of  10 years, all ages; a geographical dimension can contain 3 levels: city, province, country; the gender dimension contains two levels: genders separated, and all genders.  In this example, dimensions are captured by three variables: sex, city, age band, and each of them has associated as many variables as their levels.
+The term ‘cube’ refers to the notion of  [OLAP cube](https://en.wikipedia.org/wiki/OLAP_cube). ‘OLAP’ is the acronym of On-Line Analytical Processing. In this context, a _dimension_ is a set of variables in hierarchical order. The set of variables in a dimension are called its <i>levels</i>. For instance, a geographical dimension can contain 3 levels: city, country, continent; the dimension of “age” may contain 4 levels: age, age bands of 5 years, age bands of  10 years, all ages; the gender dimension contains two levels: genders separated, and all genders. In this example, the minimum level of each dimension is captured by a corresponding variable, and each of the dimensions has associated as many variables as their levels.
 
 This function is designed to aggregate numeric data over all combinations of levels of dimensions
 
