@@ -83,7 +83,8 @@ output <- Cube(input = ...,
 				dimensions = ...,
 				levels = ...,
 				numeric = ...,
-				[order = ...,
+				[includetotal = ...,
+                                order = ...,
                                 label = ...]
                     ) 
 ```
