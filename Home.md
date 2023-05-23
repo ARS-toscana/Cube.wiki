@@ -75,7 +75,7 @@ Let's consider the case when in the example above, we apply 'sum' to the measure
 | 36  | North America   | 2020               | F            | 99              | 1                  | 1            |
 | ... | ...             | ...                | ...          | 99              | 1                  | 1            |
 | 88  | New York        | 2020-2024          | F            | 1               | 99                 | 1            |
-| ... | ...             | ...                | ...          | 1               | 2                  | 1            |
+| ... | ...             | ...                | ...          | 1               | 99                  | 1            |
 | 46  | New York        | 2020               | AllGender    | 1               | 1                  | 99           |
 | ... | ...             | ...                | ...          | 1               | 1                  | 99           |
 | 88  | US              | 2020-2024          | F            | 2               | 99                 | 1            |
