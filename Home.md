@@ -97,10 +97,9 @@ and, as an option
 
 ## Notes
 
-...
-Note that in the input dataset, the minimum levels of each dimension may not be a primary key.
+Note that in the input dataset, the minimum levels of each dimension may not be a primary key: if so, they are aggregated first.
 
-In the output, the set of levels of the dimensions are not a 
+In the output, the set of variables <i>dimension</i>-label are a primary key <i>within strata of the variables</i> <i>dimension</i>-level_order. Indeed, the same value may appear in different levels of a dimension. One example is when a province has the same name as its main city (e.g., the province of Utrecht in the Netherlands has the same name as its main city, Utrecht).
 
 When a dimension has its levels stored in the dataset, the function will check that the levels do form indeed a dimension, that is, that each value of one dimension is uniquely assigned to one value in the next dimension. If this is not the case, the function will throw an error <i>"The assigned dimension XXXX is not a dimension, because values YYYY of the level ZZZZ are not uniquely assigned to one value in the next level WWWW".</i>
 
