@@ -144,8 +144,7 @@ assigned_rule <- vector(mode="list")
 assigned_rule[["CalendarTime"]][["FiveYears"]] <- list("split_in_bands",c(2020,2025,2030))
 ```
 
-Then the syntax of the function is as follows. Th example is stored here
-
+Then the syntax of the function is as follows.
 ```
 
 output <- Cube(input = data_example,
@@ -157,3 +156,4 @@ output <- Cube(input = data_example,
                )
 
 ```
+This example is stored [here](https://github.com/ARS-toscana/Cube/tree/main/example_01)
