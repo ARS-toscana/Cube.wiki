@@ -65,7 +65,7 @@ The Third dimension is Gender and has two levels.  The minimum level is stored i
 
 Let's consider the case when in the example above, we apply 'sum' to the measure N. The output will be the following
 
-| N   | Geography-label | CalendarTime-label | Gender-label | Geography-level | CalendarTime-level | Gender-level |
+| N   | Geography-label | CalendarTime-label | Gender-label | Geography-level_order | CalendarTime-level_order | Gender-level_order |
 |-----|-----------------|--------------------|--------------|-----------------|--------------------|--------------|
 | 15  | New York        | 2020               | F            | 1               | 1                  | 1            |
 | 31  | New York        | 2020               | M            | 1               | 1                  | 1            |
@@ -85,11 +85,19 @@ Let's consider the case when in the example above, we apply 'sum' to the measure
 | 315 | North America   | 2020-2024          | AllGender    | 99              | 99                 | 99           |
 | 186 | Europe          | 2020-2024          | AllGender    | 99              | 99                 | 99           |
 
-...
+More in general, the output will contain
+* aggregated measure(s); note that each input measure can be aggregated in one or more different ways (e.g, both mean and standard deviation)
+* label of each dimension, named _dimension_-label: this variable contains values that can be displayed in a table
+* order of the level within the hierarchy of each dimension, named _dimension_-ord_level: this variable contains the the order that the level of aggregation has in the hierarchy of the dimension
+and, as an option
+* order of the values of a label within each level of its dimension (numeric or string variable)
 
 ## Notes
 
 ...
+Note that in the input dataset, the minimum levels of each dimension may not be a primary key.
+
+In the output, the set of levels of the dimensions are not a 
 
 When a dimension has its levels stored in the dataset, the function will check that the levels do form indeed a dimension, that is, that each value of one dimension is uniquely assigned to one value in the next dimension. If this is not the case, the function will throw an error <i>"The assigned dimension XXXX is not a dimension, because values YYYY of the level ZZZZ are not uniquely assigned to one value in the next level WWWW".</i>
 
