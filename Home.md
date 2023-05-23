@@ -63,6 +63,28 @@ The Third dimension is Gender and has two levels.  The minimum level is stored i
 
 ## Structure of output data
 
+Let's consider the case when in the example above, we apply 'sum' to the measure N. The output will be the following
+
+| N   | Geography-label | CalendarTime-label | Gender-label | Geography-level | CalendarTime-level | Gender-level |
+|-----|-----------------|--------------------|--------------|-----------------|--------------------|--------------|
+| 15  | New York        | 2020               | F            | 1               | 1                  | 1            |
+| 31  | New York        | 2020               | M            | 1               | 1                  | 1            |
+| ... | ...             | ...                | ...          | 1               | 1                  | 1            |
+| 15  | US              | 2020               | F            | 2               | 1                  | 1            |
+| ... | ...             | ...                | ...          | 2               | 1                  | 1            |
+| 36  | North America   | 2020               | F            | 99              | 1                  | 1            |
+| ... | ...             | ...                | ...          | 99              | 1                  | 1            |
+| 88  | New York        | 2020-2025          | F            | 1               | 99                 | 1            |
+| ... | ...             | ...                | ...          | 1               | 2                  | 1            |
+| 46  | New York        | 2020               | AllGender    | 1               | 1                  | 99           |
+| ... | ...             | ...                | ...          | 1               | 1                  | 99           |
+| 88  | US              | 2020-2025          | F            | 2               | 99                 | 1            |
+| ... | ...             | ...                | ...          | 2               | 99                 | 1            |
+| 188 | North America   | 2020-2025          | F            | 99              | 99                 | 1            |
+| ... | ...             | ...                | ...          | 99              | 99                 | 1            |
+| 315 | North America   | 2020-2025          | AllGender    | 99              | 99                 | 99           |
+| 186 | Europe          | 2020-2025          | AllGender    | 99              | 99                 | 99           |
+
 ...
 
 ## Notes
