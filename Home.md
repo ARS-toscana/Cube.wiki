@@ -116,6 +116,7 @@ output <- Cube(input = ...,
 				levels = ...,
 				measures = ...,
 				[donotcomputetotal = ...,
+                                rule_from_numeric_to_categorical = ...,
                                 order = ...,
                                 label = ...]
                     ) 
@@ -128,20 +129,31 @@ output <- Cube(input = ...,
 [Back to the Wiki Contents](https://github.com/ARS-toscana/Cube/wiki#contents)
 
 ### Example 1
+To obtain the output described above from the input of the example, the following assignements need to be made
 
 ```
 # assign the levels of each dimension
 assigned_levels <- vector(mode="list")
-assigned_levels[["Geography"]] <- c("Location","Cuntry","Continent")
+assigned_levels[["Geography"]] <- c("Location","Country","Continent")
 assigned_levels[["CalendarTime"]] <- c("Year","FiveYears")
 assigned_levels[["Gender"]] <- c("Gender")
 
+# assign the intervals needed to create FiveYears
+
+assigned_rule <- vector(mode="list")
+assigned_rule[["CalendarTime"]][["FiveYears"]] <- list("split_in_bands",c(2020,2025,2030))
+```
+
+Then the syntax of the function is as follows. Th example is stored here
+
+```
 
 output <- Cube(input = data_example,
                dimensions = c("Geography","CalendarTime","Gender"),
                levels = assigned_levels,
                measures = c("N"),
-               donotcomputetotal = c("Geography","CalendarTime")
-                   )
+               donotcomputetotal = c("Geography","CalendarTime"),
+               rule_from_numeric_to_categorical = assigned_rule
+               )
 
 ```
