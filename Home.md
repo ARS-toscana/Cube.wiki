@@ -55,7 +55,7 @@ The third level is stored in the variable Continent and has two values: North Am
 
 <i>Calendar Time</i>
 
-The second dimension is Calendar Time, and has two levels.  The minimum level is stored in the dataset in the variable Year, whic is a numeric variable. The second level is to be called 'FiveYearPeriod', and includes one value: 2020-2025. This dimension is not stored in the dataset, but must be assigned with a rule that establishes the intervals to categorise the numerical variable Year.
+The second dimension is Calendar Time, and has two levels.  The minimum level is stored in the dataset in the variable Year, whic is a numeric variable. The second level is to be called 'FiveYearPeriod', and includes one value: 2020-2024. This dimension is not stored in the dataset, but must be assigned with a rule that establishes the intervals to categorise the numerical variable Year.
 
 <i>Gender</i>
 
@@ -74,16 +74,16 @@ Let's consider the case when in the example above, we apply 'sum' to the measure
 | ... | ...             | ...                | ...          | 2               | 1                  | 1            |
 | 36  | North America   | 2020               | F            | 99              | 1                  | 1            |
 | ... | ...             | ...                | ...          | 99              | 1                  | 1            |
-| 88  | New York        | 2020-2025          | F            | 1               | 99                 | 1            |
+| 88  | New York        | 2020-2024          | F            | 1               | 99                 | 1            |
 | ... | ...             | ...                | ...          | 1               | 2                  | 1            |
 | 46  | New York        | 2020               | AllGender    | 1               | 1                  | 99           |
 | ... | ...             | ...                | ...          | 1               | 1                  | 99           |
-| 88  | US              | 2020-2025          | F            | 2               | 99                 | 1            |
+| 88  | US              | 2020-2024          | F            | 2               | 99                 | 1            |
 | ... | ...             | ...                | ...          | 2               | 99                 | 1            |
-| 188 | North America   | 2020-2025          | F            | 99              | 99                 | 1            |
+| 188 | North America   | 2020-2024          | F            | 99              | 99                 | 1            |
 | ... | ...             | ...                | ...          | 99              | 99                 | 1            |
-| 315 | North America   | 2020-2025          | AllGender    | 99              | 99                 | 99           |
-| 186 | Europe          | 2020-2025          | AllGender    | 99              | 99                 | 99           |
+| 315 | North America   | 2020-2024          | AllGender    | 99              | 99                 | 99           |
+| 186 | Europe          | 2020-2024          | AllGender    | 99              | 99                 | 99           |
 
 ...
 
