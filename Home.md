@@ -114,7 +114,7 @@ The user may want to specify how the values of a specific  level should be order
 output <- Cube(input = ..., 
 				dimensions = ...,
 				levels = ...,
-				numeric = ...,
+				measures = ...,
 				[donotcomputetotal = ...,
                                 order = ...,
                                 label = ...]
@@ -126,3 +126,22 @@ output <- Cube(input = ...,
 ## Examples
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/Cube/wiki#contents)
+
+### Example 1
+
+```
+# assign the levels of each dimension
+assigned_levels <- vector(mode="list")
+assigned_levels[["Geography"]] <- c("Location","Cuntry","Continent")
+assigned_levels[["CalendarTime"]] <- c("Year","FiveYears")
+assigned_levels[["Gender"]] <- c("Gender")
+
+
+output <- Cube(input = data_example,
+               dimensions = c("Geography","CalendarTime","Gender"),
+               levels = assigned_levels,
+               measures = c("N"),
+               donotcomputetotal = c("Geography","CalendarTime")
+                   )
+
+```
