@@ -21,6 +21,7 @@ Cube takes as input a dataset with measures labelled with a combination of the m
 
 The output dataset also contains indicators of the levels of aggregation of each dimension.
 
+[Back to the Wiki Contents](https://github.com/ARS-toscana/Cube/wiki#contents)
 
 ## Structure of input data
 
@@ -97,6 +98,7 @@ and, as an option
 
 If only one statitics is computed, the output measures have the same name of the input measures. Otherwise, it has the name of the statistics followed by the name of the measure, e.g., the mean of teh variable age is called <i>mean_age</i>.
 
+[Back to the Wiki Contents](https://github.com/ARS-toscana/Cube/wiki#contents)
 
 ## Notes
 
@@ -109,6 +111,7 @@ When a dimension has its levels stored in the dataset, the function will check t
 The user may want to specify how the values of a specific  level should be ordered in the output, and possibly have the function generate a corresponding numeric or string variable incorporating such ordering. This will be assigned ...
 ...
 
+[Back to the Wiki Contents](https://github.com/ARS-toscana/Cube/wiki#contents)
 
 ## Arguments of the function
 
@@ -219,9 +222,9 @@ order = assigned_order
 
 ...
 
-## Examples
-
 [Back to the Wiki Contents](https://github.com/ARS-toscana/Cube/wiki#contents)
+
+## Examples
 
 ### Example 1
 To obtain the output described above from the input of the example, the following assignements need to be made
