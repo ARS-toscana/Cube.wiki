@@ -95,6 +95,9 @@ and, as an option
 * names of the levels of each dimension, named <i>dimension</i>_level_name
 * labels of the levels of each dimension, named <i>dimension</i>_level_label 
 
+If only one statitics is computed, the output measures have the same name of the input measures. Otherwise, it has the name of the statistics followed by the name of the measure, e.g., the mean of teh variable age is called <i>mean_age</i>.
+
+
 ## Notes
 
 Note that in the input dataset, the minimum levels of each dimension may not be a primary key: if so, they are aggregated first.
@@ -120,7 +123,6 @@ output <- Cube(input = ...,
                                 rule_from_numeric_to_categorical = ...,
                                 order = ...,
                                 label = ...
-                                statistic_names = ...
                                 ]
                     ) 
 ```
@@ -147,6 +149,7 @@ assigned_levels[["CalendarTime"]] <- c("Year","FiveYears")
 assigned_levels[["Gender"]] <- c("Gender")
 
 ```
+
 <i>measures</i>
 
 It's a vector of strings, listing the names of the measures. For example
@@ -155,41 +158,64 @@ It's a vector of strings, listing the names of the measures. For example
 measures = c("N")
 ```
 
-<i>statistics</i>
+<i>statistics (optional)</i>
 
 It's a list, listing the statistics to be applied to each measure. For example
 
 ```
 statistics = list(
-				list(c("sum") ,c("N"),
-				list(c("mean","sd"),c("age")
+				list(c("sum") ,c("N")),
+				list(c("mean","sd"),c("age"))
 				)
 ```
 
 If this argument is not specified, the function computes sums of all the measures.
 
-<i>computetotal</i>
+<i>computetotal (optional)</i>
 
-...
-                                
 
-<i>rule_from_numeric_to_categorical</i>
+It's a vector of strings, listing the dimensions whose levels have a final level (not specified in the <i>level</i> argument above) containing alla values. For example
 
-...
+```
+computetotal = c("Gender")
+```
+                             
+<i>rule_from_numeric_to_categorical (optional)</i>
+
+If a level is numeric, and the next level is computed on top of it based on some rule, the rule is stored in this 3-level list. The syntax is as follows
+
+```
+assigned_rule <- vector(mode="list")
+assigned_rule[["CalendarTime"]][["FiveYears"]] <- list("split_in_bands","Year",c(2020,2025,2030))
+
+rule_from_numeric_to_categorical = assigned_rule
+
+```
+The first argument of the list is the dimension, the second the level to be computed. The content is a list whose first element specifies the rule, the second the level to whom the rule is applied, and the third some additional parameter. The available rules are the following
+
+| first element   | second element | third element | action        |
+|-----------------|-------------------|---------------|---------------|
+| split_in_bands  | level to be split | extremes of the intervals| splits the levelinto intervals, open on the left |
+| ...  | ... | ... | ... |
+
                                 
 <i>order</i>
 
-...
+It's a 3-levels list specifying the names of the variable containing the ordering of the values of a level of a dimension. For example 
+
+```
+assigned_order <- vector(mode="list")
+assigned_order[["Geography"]][["Location"]] <- "orderOfCities"
+
+order = assigned_order
+
+```
+
 
 <i>label</i> 
 
 ...
                                 
-<i>statistic_names</i>
-
-...
-
-
 
 ...
 
@@ -210,7 +236,7 @@ assigned_levels[["Gender"]] <- c("Gender")
 # assign the intervals needed to create FiveYears
 
 assigned_rule <- vector(mode="list")
-assigned_rule[["CalendarTime"]][["FiveYears"]] <- list("split_in_bands",c(2020,2025,2030))
+assigned_rule[["CalendarTime"]][["FiveYears"]] <- list("split_in_bands","Year",c(2020,2025,2030))
 ```
 
 Then the syntax of the function is as follows.
