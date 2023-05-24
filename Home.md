@@ -262,7 +262,7 @@ The first argument of the list is the dimension, the second the level to be comp
 
 | first element   | second element | third element | action        |
 |-----------------|-------------------|---------------|---------------|
-| split_in_bands  | level to be split | extremes of the intervals| splits the levelinto intervals, open on the left |
+| split_in_bands  | level to be split | extremes of the intervals| splits the levelinto intervals, closed on the left, open on the right |
 | ...  | ... | ... | ... |
 
                                 
