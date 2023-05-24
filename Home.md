@@ -89,14 +89,14 @@ Let's consider the case when in the example above, we apply 'sum' to the measure
 More in general, the output will contain
 * aggregated measure(s); note that each input measure can be aggregated in one or more different ways (e.g, both mean and standard deviation)
 * label of each dimension, named <i>dimension</i>-label: this variable contains values that can be displayed in a table
-* order of the level within the hierarchy of each dimension, named <i>dimension</i>-level_order: this variable contains the the order that the level of aggregation has in the hierarchy of the dimension
+* order of the level within the hierarchy of each dimension, named <i>dimension</i>-level_order: this variable contains the the order that the level of aggregation has in the hierarchy of the dimension. The variable is integer and the maximum order is indicated with 99.
 
 and, as an option
 * order of the values of a label within each level of its dimension (numeric or string variable), named <i>dimension</i>_label_order
 * names of the levels of each dimension, named <i>dimension</i>_level_name
 * labels of the levels of each dimension, named <i>dimension</i>_level_label 
 
-If only one statitics is computed, the output measures have the same name of the input measures. Otherwise, it has the name of the statistics followed by the name of the measure, e.g., the mean of teh variable age is called <i>mean_age</i>.
+If only one statitics is computed, the output measures have the same name of the input measures. Otherwise, it has the name of the statistics followed by the name of the measure, e.g., the mean of the variable age is called <i>mean_age</i>.
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/Cube/wiki#contents)
 
