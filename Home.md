@@ -115,12 +115,81 @@ output <- Cube(input = ...,
 				dimensions = ...,
 				levels = ...,
 				measures = ...,
-				[donotcomputetotal = ...,
+				[statistics = ...,
+				computetotal = ...,
                                 rule_from_numeric_to_categorical = ...,
                                 order = ...,
-                                label = ...]
+                                label = ...
+                                statistic_names = ...
+                                ]
                     ) 
 ```
+<i>input</i>
+
+The input data table
+
+<i>dimensions</i>
+
+It's a vector of strings, listing the names of the dimensions. For example
+
+```
+dimensions = c("Geography","CalendarTime","Gender")
+```
+
+<i>levels</i>
+
+It's a 2-levels list. The arguments are the names of the dimensions, the content the ordered list of levels. For example 
+
+```
+assigned_levels <- vector(mode="list")
+assigned_levels[["Geography"]] <- c("Location","Country","Continent")
+assigned_levels[["CalendarTime"]] <- c("Year","FiveYears")
+assigned_levels[["Gender"]] <- c("Gender")
+
+```
+<i>measures</i>
+
+It's a vector of strings, listing the names of the measures. For example
+
+```
+dimensions = c("N")
+```
+
+<i>statistics</i>
+
+It's a list, listing the statistics to be applied to each measure. For example
+
+```
+statistics = list(
+				list(c("sum") ,c("N"),
+				list(c("mean","sd"),c("age")
+				)
+```
+
+If this argument is not specified, the function computes sums of all the measures.
+
+<i>computetotal</i>
+
+...
+                                
+
+<i>rule_from_numeric_to_categorical</i>
+
+...
+                                
+<i>order</i>
+
+...
+
+<i>label</i> 
+
+...
+                                
+<i>statistic_names</i>
+
+...
+
+
 
 ...
 
@@ -151,7 +220,7 @@ output <- Cube(input = data_example,
                dimensions = c("Geography","CalendarTime","Gender"),
                levels = assigned_levels,
                measures = c("N"),
-               donotcomputetotal = c("Geography","CalendarTime"),
+               computetotal = c("Gender"),
                rule_from_numeric_to_categorical = assigned_rule
                )
 
