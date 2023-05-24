@@ -152,7 +152,7 @@ assigned_levels[["Gender"]] <- c("Gender")
 It's a vector of strings, listing the names of the measures. For example
 
 ```
-dimensions = c("N")
+measures = c("N")
 ```
 
 <i>statistics</i>
