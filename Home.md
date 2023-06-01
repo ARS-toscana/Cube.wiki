@@ -92,7 +92,7 @@ More in general, the output will contain
 * order of the level within the hierarchy of each dimension, named <i>dimension</i>-level_order: this variable contains the the order that the level of aggregation has in the hierarchy of the dimension. The variable is integer and the maximum order is indicated with 99.
 
 and, as an option
-* order of the values of a label within each level of its dimension (numeric or string variable), named <i>dimension</i>_label_order
+* order of the values of <i>dimension</i>-label, within each level of its dimension: this is numeric variable named <i>dimension</i>_value_order
 * names of the levels of each dimension, named <i>dimension</i>_level_name
 * labels of the levels of each dimension, named <i>dimension</i>_level_label 
 
