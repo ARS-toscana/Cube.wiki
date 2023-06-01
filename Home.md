@@ -213,6 +213,19 @@ assigned_order[["Geography"]][["Location"]] <- "orderOfCities"
 order = assigned_order
 
 ```
+In case a level is not specified, the order of its values is assumed to be lexicographic, or specified via a vector, see option <i>order_vector</i>. If both options are specified for a same level, an error is thrown.
+
+<i>order_vector</i>
+
+It's a 3-levels list specifying  the ordering of the values of a level of a dimension in the form of a vector 
+
+```
+assigned_order_vector <- vector(mode="list")
+assigned_order_vector[["Geography"]][["Location"]] <- c("New York","Toronto","Paris")
+
+order_vector = assigned_order_vector
+
+```
 
 
 <i>label</i> 
