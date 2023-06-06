@@ -21,6 +21,8 @@ Cube takes as input a dataset with measures labelled with a combination of the m
 
 The output dataset also contains indicators of the levels of aggregation of each dimension.
 
+The function can also be used to produce an archive of descriptive statistics of an individual-level dataset (so called 'Table 1').
+
 [Back to the Wiki Contents](https://github.com/ARS-toscana/Cube/wiki#contents)
 
 ## Structure of input data
@@ -168,11 +170,14 @@ It's a list, listing the statistics to be applied to each measure. For example
 ```
 statistics = list(
 				list(c("sum") ,c("N")),
+				list(c("proportion"),c("N")),
 				list(c("mean","sd"),c("age"))
 				)
 ```
 
 If this argument is not specified, the function computes sums of all the measures.
+
+The statistics 'proportion' is used to calculate the frequency of the levels of a dimension, considered as a categorical variable.
 
 <i>computetotal (optional)</i>
 
@@ -240,6 +245,7 @@ order_vector = assigned_order_vector
 ## Examples
 
 ### Example 1
+
 To obtain the output described above from the input of the example, the following assignements need to be made
 
 ```
@@ -269,4 +275,7 @@ output <- Cube(input = data_example,
 ```
 This example is stored [here](https://github.com/ARS-toscana/Cube/tree/main/example_01)
 
+### Example 2
+
+To use the function to generate and archive of descriptives ...
 
