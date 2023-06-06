@@ -177,7 +177,7 @@ statistics = list(
 
 If this argument is not specified, the function computes sums of all the measures.
 
-The statistics 'proportion' is used to calculate the frequency of the levels of a dimension, considered as a categorical variable.
+The statistics 'proportion' is used to calculate the frequency of the values of the levels of the dimensions, considered as a categorical variable. The frequency of the values of each level are computed as a proportion over the next level.
 
 <i>computetotal (optional)</i>
 
