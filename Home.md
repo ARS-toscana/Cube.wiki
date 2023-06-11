@@ -309,10 +309,50 @@ P036 | M | 0 | 0-4 | 0 | 66 | 0
 P069 | F | 0 | 0-4 | 0 | 130 | 1
 ... | ... | ... | ... | 0 | ... | ... |
 
-_gender_ is a categorical variable with 2 values (M, F),_age_ is continuous, _ageband_ is categorical and has values 0-4, 5-17, 18-44, 45-64, 65+; the order of the values of ageband is stored in the numeric variable _ageband_num_; _followup_ is a continuous variable storing the number of days the individual is in the study; and _exposure_ is a binary variable. We want to describe the dataset across exposure strata
+_gender_ is a categorical variable with 2 values (M, F),_age_ is continuous, _ageband_ is categorical and has values 0-4, 5-17, 18-44, 45-64, 65+; the order of the values of ageband is stored in the numeric variable _ageband_num_; _followup_ is a continuous variable storing the number of days the individual is in the study; and _exposure_ is a binary variable. We want to use Cube to store the descriptive of this dataset across exposure strata.
 
-The catagorical variables can be considered as dimensions, in this case with two levels. We want to describe the proportion of males and the proportion of females both the whole population and across strata of gender, and vice versa
+The exposure variable is a stratum and must be assigned as a dimension Exposure, with two levels: the first is _exposure_, and the second is obtained by including Exposure in the argument _computetotal_.
 
+To set counts of individuals we set an auxiliary variable N := 1, and to compute counts of individuals, mean and standard deviation of age, and median of followup time, we assign statistics as follows
 
+```
+assigned_statistics <- vector(mode="list")
+assigned_statistics[["N"]] <- c("sum")
+assigned_statistics[["age"]] <- c("mean","sd")
+assigned_statistics[["followup"]] <- "median"
+```
 
-This example is stored [here](https://github.com/ARS-toscana/Cube/tree/main/example_02)
+To compute distribution of the catagorical variables _ageband_ and _gender_, we consider themselves as dimensions, in this case with two levels. We want to describe the proportion of males and the proportion of females both the whole population and across strata of exposure.
+
+```
+proportion_rule <- vector(mode="list")
+proportion_rule[["Ageband"]][["N"]] <- 99
+proportion_rule[["Gender"]][["N"]] <- 99
+```
+
+In summary, we have three dimensions
+
+```
+assigned_levels <- vector(mode="list")
+assigned_levels[["Ageband"]] <- c("ageband")
+assigned_levels[["Gender"]] <- c("gender")
+assigned_levels[["Exposure"]] <- c("exposure")
+```
+
+and the call to the function is as follows
+
+```
+output <- Cube(input = data_example,
+               dimensions = c("Ageband","Gender","Exposure"),
+               levels = assigned_levels,
+               measures = c("N","age","followup"),
+               computetotal = c("Ageband","Gender","Exposure"),
+               statistics = assigned_statistics,
+               summary_threshold = 100,
+               order = assigned_order,
+               proportion = proportion_rule
+)
+
+```
+
+This example is stored [here](https://github.com/ARS-toscana/Cube/tree/main/example_02), and in particular the output is [this](https://github.com/ARS-toscana/Cube/blob/main/example_02/output/output.csv). Note that in this output we have more than what we need: for example, the proportion of males is computed also across strata of ageband.
