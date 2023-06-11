@@ -290,4 +290,22 @@ This example is stored [here](https://github.com/ARS-toscana/Cube/tree/main/exam
 
 To use the function to generate and archive of descriptives ...
 
+person_id | gender | age | ageband | diabetes | followup | ageband_num|
+|---------|--------|-----|---------|----------|----------|------------|
+P001 | F | 0 | 0-4 | 0 | 106 | 0|
+P002 | M | 0 | 0-4 | 1 | 66 | 0 |
+P003 | F | 0 | 0-4 | 0 | 62 | 0 |
+...  | ... | ... | ... | ... | ... | ...|
+P010 | M | 11 | 5-17 | 0 | 88 | 5 |
+...  | ... | ... | ... | ... | ... | ... |
+P012 | M | 12 | 5-17 | 0 | 44 | 5 |
+...  | ... | ... | ... | ... | ... | ...|
+P021 | F | 19 | 18-44 | 0 | 94 | 18 |
+...  | ... | ... | ... | ... | ... | ... |
+P045 | M | 45 | 45-64 | 0 | 53 | 45 |
+...  | ... | ... | ... | ... | ... | ... |
+
+
+
+
 This example is stored [here](https://github.com/ARS-toscana/Cube/tree/main/example_02)
