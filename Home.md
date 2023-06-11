@@ -7,13 +7,11 @@
 * [Arguments of the function](https://github.com/ARS-toscana/Cube/wiki#arguments-of-the-function)
 * [Examples](https://github.com/ARS-toscana/Cube/wiki#examples)
 
-
-
 ## Context
 
 The term ‘cube’ refers to the notion of  [OLAP cube](https://en.wikipedia.org/wiki/OLAP_cube). ‘OLAP’ is the acronym of On-Line Analytical Processing. In this context, a _dimension_ is a set of variables in hierarchical order. The set of variables in a dimension are called its <i>levels</i>. For instance, a geographical dimension can contain 3 levels: city, country, continent; the dimension of “age” may contain 4 levels: age, age bands of 5 years, age bands of  10 years, all ages; the gender dimension contains two levels: genders separated, and all genders. In this example, the minimum level of each dimension is captured by a corresponding variable, and each of the dimensions has associated as many variables as their levels.
 
-This function is designed to aggregate numeric data, called _measures_, over all combinations of levels of dimensions. The aggregation is performed using summary statistics.
+This function is designed to aggregate numeric data, called _measures_, over all combinations of levels of dimensions. The aggregation is performed using summary statistics. 
 
 ## Purpose
 
@@ -89,16 +87,16 @@ Let's consider the case when in the example above, we apply 'sum' to the measure
 | 186 | Europe          | 2020-2024          | AllGender    | 99              | 99                 | 99           |
 
 More in general, the output will contain
-* aggregated measure(s); note that each input measure can be aggregated in one or more different ways (e.g, both mean and standard deviation)
+* aggregated measure(s); note that each input measure can be aggregated in one or more different ways (e.g, both mean and standard deviation). If only one statitics is computed, the output measures have the same name of the input measures. Otherwise, it has the name of the statistics followed by the name of the measure, e.g., the mean of the variable age is called <i>mean_age</i>
 * label of each dimension, named <i>dimension</i>-label: this variable contains values that can be displayed in a table
 * order of the level within the hierarchy of each dimension, named <i>dimension</i>-level_order: this variable contains the the order that the level of aggregation has in the hierarchy of the dimension. The variable is integer and the maximum order is indicated with 99.
 
-and, as an option
-* order of the values of <i>dimension</i>-label, within each level of its dimension: this is numeric variable named <i>dimension</i>-value_order
-* names of the levels of each dimension, named <i>dimension</i>-level_name
-* labels of the levels of each dimension, named <i>dimension</i>-level_label 
-
-If only one statitics is computed, the output measures have the same name of the input measures. Otherwise, it has the name of the statistics followed by the name of the measure, e.g., the mean of the variable age is called <i>mean_age</i>.
+As an option, the output may also contain
+* auxiliary variables, useful to format tables of results:  
+   * order of the values of <i>dimension</i>-label, within each level of its dimension: this is numeric variable named <i>dimension</i>-value_order
+   * names of the levels of each dimension, named <i>dimension</i>-level_name
+   * labels of the levels of each dimension, named <i>dimension</i>-level_label 
+* proportions: as an option, counts of the lower level(s) of a dimensions are computed as a proportion within specified higher level(s): the variable prop_<i>dimension</i>_<i>varcount</i>_<i>order-level</i> contains the sum of <i>varcount</i> calculated as a proportion of the level <i>order-level</i> in the dimension <i>dimension</i>, see Exampl2 2 below.
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/Cube/wiki#contents)
 
@@ -110,7 +108,7 @@ In the output, the set of variables <i>dimension</i>-label are a primary key <i>
 
 When a dimension has its levels stored in the dataset, the function will check that the levels do form indeed a dimension, that is, that each value of one dimension is uniquely assigned to one value in the next dimension. If this is not the case, the function will throw an error <i>"The assigned dimension XXXX is not a dimension, because values YYYY of the level ZZZZ are not uniquely assigned to one value in the next level WWWW".</i>
 
-The user may want to specify how the values of a specific  level should be ordered in the output, and possibly have the function generate a corresponding numeric or string variable incorporating such ordering. This will be assigned ...
+The user may want to specify how the values of a specific  level should be ordered in the output. The variables containing such order must be included in the input data and are assigned in the argument _order_.
 ...
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/Cube/wiki#contents)
@@ -127,7 +125,9 @@ output <- Cube(input = ...,
 				computetotal = ...,
                                 rule_from_numeric_to_categorical = ...,
                                 order = ...,
-                                label = ...
+                                label = ...,
+                                proportion = proportion_rule,
+                                savhierarchy = F
                                 ]
                     ) 
 ```
