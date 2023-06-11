@@ -270,11 +270,10 @@ assigned_rule[["CalendarTime"]][["FiveYears"]] <- list("split_in_bands","Year",c
 ```
 
 Then the syntax of the function is as follows.
-```
 
+```
 # apply the function: note that the dimension Gender has its total computed, and that the statistics are not assigned, thus making Cube compute the default statistics (sum)
 
-```
 output <- Cube(input = data_example,
                dimensions = c("Geography","CalendarTime","Gender"),
                levels = assigned_levels,
