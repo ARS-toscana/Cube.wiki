@@ -288,7 +288,7 @@ This example is stored [here](https://github.com/ARS-toscana/Cube/tree/main/exam
 
 ### Example 2
 
-To use the function to generate and archive of descriptives ...
+In this example we use the function Cube to generate an archive of descriptive statistics of an individual-level dataset, represented here.
 
 person_id | gender | age | ageband | diabetes | followup | ageband_num|
 |---------|--------|-----|---------|----------|----------|------------|
@@ -305,6 +305,9 @@ P021 | F | 19 | 18-44 | 0 | 94 | 18 |
 P045 | M | 45 | 45-64 | 0 | 53 | 45 |
 ...  | ... | ... | ... | ... | ... | ... |
 
+_gender_ is a categorical variable with 2 values (M, F),_age_ is continuous, _ageband_ is categorical and has values 0-4, 5-17, 18-44, 45-64, 65+; the order of the values of ageband is stored in the numeric variable _ageband_num_; _diabetes_ is a binary variable indiating whether the individual has diabetes or not; _followup_ is a continuous variable storing the number of days the individual is in the study.
+
+The catagorical variables can be considered as dimensions, in this case with two levels. We want to describe the proportion of males and the proportion of females both the whole population and across strata of gender, and vice versa
 
 
 
