@@ -290,22 +290,26 @@ This example is stored [here](https://github.com/ARS-toscana/Cube/tree/main/exam
 
 In this example we use the function Cube to generate an archive of descriptive statistics of an individual-level dataset, represented here.
 
-person_id | gender | age | ageband | diabetes | followup | ageband_num|
-|---------|--------|-----|---------|----------|----------|------------|
-P001 | F | 0 | 0-4 | 0 | 106 | 0|
-P002 | M | 0 | 0-4 | 1 | 66 | 0 |
+person_id | gender | age | ageband | ageband_num | followup | exposure|
+---------|--------|-----|---------|----------|----------|------------|
+P001 | F | 0 | 0-4 | 0 | 106 | 0 |
+... | ... | ... | ... | 0 | ... | ... |
 P003 | F | 0 | 0-4 | 0 | 62 | 0 |
-...  | ... | ... | ... | ... | ... | ...|
-P010 | M | 11 | 5-17 | 0 | 88 | 5 |
-...  | ... | ... | ... | ... | ... | ... |
-P012 | M | 12 | 5-17 | 0 | 44 | 5 |
-...  | ... | ... | ... | ... | ... | ...|
-P021 | F | 19 | 18-44 | 0 | 94 | 18 |
-...  | ... | ... | ... | ... | ... | ... |
-P045 | M | 45 | 45-64 | 0 | 53 | 45 |
-...  | ... | ... | ... | ... | ... | ... |
+... | ... | ... | ... | 0 | ... | ... |
+P006 | F | 11 | 5-17 | 5 | 109 | 0 |
+... | ... | ... | ... | 0 | ... | ... |
+P008 | F | 19 | 18-44 | 18 | 94 | 0 |
+... | ... | ... | ... | 0 | ... | ... |
+P018 | F | 48 | 45-64 | 45 | 57 | 0
+... | ... | ... | ... | 0 | ... | ... |
+P029 | F | 70 | 65+ | 65 | 122 | 0
+... | ... | ... | ... | 0 | ... | ... |
+P036 | M | 0 | 0-4 | 0 | 66 | 0
+... | ... | ... | ... | 0 | ... | ... |
+P069 | F | 0 | 0-4 | 0 | 130 | 1
+... | ... | ... | ... | 0 | ... | ... |
 
-_gender_ is a categorical variable with 2 values (M, F),_age_ is continuous, _ageband_ is categorical and has values 0-4, 5-17, 18-44, 45-64, 65+; the order of the values of ageband is stored in the numeric variable _ageband_num_; _diabetes_ is a binary variable indiating whether the individual has diabetes or not; _followup_ is a continuous variable storing the number of days the individual is in the study.
+_gender_ is a categorical variable with 2 values (M, F),_age_ is continuous, _ageband_ is categorical and has values 0-4, 5-17, 18-44, 45-64, 65+; the order of the values of ageband is stored in the numeric variable _ageband_num_; _followup_ is a continuous variable storing the number of days the individual is in the study; and _exposure_ is a binary variable. We want to describe the dataset across exposure strata
 
 The catagorical variables can be considered as dimensions, in this case with two levels. We want to describe the proportion of males and the proportion of females both the whole population and across strata of gender, and vice versa
 
