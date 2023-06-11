@@ -96,7 +96,7 @@ As an option, the output may also contain
    * order of the values of <i>dimension</i>-label, within each level of its dimension: this is numeric variable named <i>dimension</i>-value_order
    * names of the levels of each dimension, named <i>dimension</i>-level_name
    * labels of the levels of each dimension, named <i>dimension</i>-level_label 
-* proportions: as an option, counts of the lower level(s) of a dimensions are computed as a proportion within specified higher level(s): the variable prop_<i>dimension</i> _ <i>varcount</i> _ <i>order-level</i> contains the sum of <i>varcount</i> calculated as a proportion of the level <i>order-level</i> in the dimension <i>dimension</i>, see Exampl2 2 below.
+* proportions: as an option, counts of the lower level(s) of a dimensions are computed as a proportion within specified higher level(s): the variable prop_<i>dimension</i> _ <i>varcount</i> _ <i>order-level</i> contains the sum of <i>varcount</i> calculated as a proportion of the level <i>order-level</i> in the dimension <i>dimension</i>, see Example 2 below.
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/Cube/wiki#contents)
 
@@ -355,4 +355,6 @@ output <- Cube(input = data_example,
 
 ```
 
-This example is stored [here](https://github.com/ARS-toscana/Cube/tree/main/example_02), and in particular the output is [this](https://github.com/ARS-toscana/Cube/blob/main/example_02/output/output.csv). Note that in this output we have more than what we need: for example, the proportion of males is computed also across strata of ageband.
+This example is stored [here](https://github.com/ARS-toscana/Cube/tree/main/example_02), and in particular the output is [this](https://github.com/ARS-toscana/Cube/blob/main/example_02/output/output.csv). The proportion of women across exposure strata is stored in prop_Gender_N_99, when Gender-level_order == 1, Ageband_level_order == 99, Exposure_level_order == 1. The proportion of women in the whole study population is stored in the same variable prop_Gender_N_99, when Gender-level_order == 1, and both the other two dimensions are at level order 99. 
+
+Note that in this output we have more than what we need: for example, the proportion of women is computed also across strata of ageband,  when Gender-level_order == 1, Ageband_level_order == 1.
