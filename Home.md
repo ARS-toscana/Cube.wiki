@@ -231,7 +231,15 @@ assigned_order_vector[["Geography"]][["Location"]] <- c("New York","Toronto","Pa
 order_vector = assigned_order_vector
 
 ```
+<i>proprotion</i>
 
+It's a 3-levels list specifying the level(s) of the hierarchy that must be usd as denominator(s) of the variables proportion. An example of assignement is as follows, where we want proportion to be computed using as a denominator the maximum aggregation level (99)
+
+```
+proportion_rule <- vector(mode="list")
+proportion_rule[["Geography"]][["N"]] <- 99
+proportion_rule[["Gender"]][["N"]] <- 99
+```
 
 <i>label</i> 
 
@@ -264,14 +272,18 @@ assigned_rule[["CalendarTime"]][["FiveYears"]] <- list("split_in_bands","Year",c
 Then the syntax of the function is as follows.
 ```
 
+# apply the function: note that the dimension Gender has its total computed, and that the statistics are not assigned, thus making Cube compute the default statistics (sum)
+
+```
 output <- Cube(input = data_example,
                dimensions = c("Geography","CalendarTime","Gender"),
                levels = assigned_levels,
                measures = c("N"),
                computetotal = c("Gender"),
-               rule_from_numeric_to_categorical = assigned_rule
+               rule_from_numeric_to_categorical = assigned_rule,
+               summary_threshold = 100,
+               order = assigned_order
                )
-
 ```
 This example is stored [here](https://github.com/ARS-toscana/Cube/tree/main/example_01)
 
@@ -279,3 +291,4 @@ This example is stored [here](https://github.com/ARS-toscana/Cube/tree/main/exam
 
 To use the function to generate and archive of descriptives ...
 
+This example is stored [here](https://github.com/ARS-toscana/Cube/tree/main/example_02)
