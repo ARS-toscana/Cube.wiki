@@ -355,6 +355,15 @@ output <- Cube(input = data_example,
 
 ```
 
-This example is stored [here](https://github.com/ARS-toscana/Cube/tree/main/example_02), and in particular the output is [this](https://github.com/ARS-toscana/Cube/blob/main/example_02/output/output.csv). The proportion of women across exposure strata is stored in prop_Gender_N_99, when Gender-level_order == 1, Ageband_level_order == 99, Exposure_level_order == 1. The proportion of women in the whole study population is stored in the same variable prop_Gender_N_99, when Gender-level_order == 1, and both the other two dimensions are at level order 99. 
+This example is stored [here](https://github.com/ARS-toscana/Cube/tree/main/example_02), and in particular the output is [this](https://github.com/ARS-toscana/Cube/blob/main/example_02/output/output.csv). Here are some examples of how to read the output
+* The mean and standard deviation of age across exposure strata are stored, respectively, in age_mean and age_sd, when Gender-level_order == 99, Ageband_level_order == 99, 
+   * across exposure strata: in the rows where Exposure_level_order == 1
+   * in the whole study population: in the rows where Exposure_level_order == 99 
+* The median of followup across exposure strata is stored in followup_median when Gender-level_order == 99, Ageband_level_order == 99, and
+   * across exposure strata: in the rows where Exposure_level_order == 1
+   * in the whole study population: in the rows where Exposure_level_order == 99 
+* The proportion of women is stored in prop_Gender_N_99, when Gender-level_order == 1 and Ageband_level_order == 99, and 
+   * across exposure strata: in the rows where Exposure_level_order == 1
+   * in the whole study population: in the rows where Exposure_level_order == 99
 
-Note that in this output we have more than what we need: for example, the proportion of women is computed also across strata of ageband,  when Gender-level_order == 1, Ageband_level_order == 1.
+Note that in this output we have <b>more</b> than what we need for a simple Table 1 across exposure strata: for example, we have the median of followup of women, and proportion of women, across strata of ageband, stored, respectively, in median_followup and prop_Gender_N_99, when Gender-level_order == 1, Ageband_level_order == 1, Exposure_level_order == 99, and Gender-label_value == "F".
