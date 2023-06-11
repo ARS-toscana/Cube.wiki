@@ -96,7 +96,7 @@ As an option, the output may also contain
    * order of the values of <i>dimension</i>-label, within each level of its dimension: this is numeric variable named <i>dimension</i>-value_order
    * names of the levels of each dimension, named <i>dimension</i>-level_name
    * labels of the levels of each dimension, named <i>dimension</i>-level_label 
-* proportions: as an option, counts of the lower level(s) of a dimensions are computed as a proportion within specified higher level(s): the variable prop_<i>dimension</i>_<i>varcount</i>_<i>order-level</i> contains the sum of <i>varcount</i> calculated as a proportion of the level <i>order-level</i> in the dimension <i>dimension</i>, see Exampl2 2 below.
+* proportions: as an option, counts of the lower level(s) of a dimensions are computed as a proportion within specified higher level(s): the variable prop_<i>dimension</i> _ <i>varcount</i> _ <i>order-level</i> contains the sum of <i>varcount</i> calculated as a proportion of the level <i>order-level</i> in the dimension <i>dimension</i>, see Exampl2 2 below.
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/Cube/wiki#contents)
 
