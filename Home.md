@@ -309,11 +309,11 @@ P036 | M | 0 | 0-4 | 0 | 66 | 0
 P069 | F | 0 | 0-4 | 0 | 130 | 1
 ... | ... | ... | ... | 0 | ... | ... |
 
-_gender_ is a categorical variable with 2 values (M, F),_age_ is continuous, _ageband_ is categorical and has values 0-4, 5-17, 18-44, 45-64, 65+; the order of the values of ageband is stored in the numeric variable _ageband_num_; _followup_ is a continuous variable storing the number of days the individual is in the study; and _exposure_ is a binary variable. We want to use Cube to store the descriptive of this dataset across exposure strata.
+_gender_ is a categorical variable with 2 values (M, F), _age_ is continuous, _ageband_ is categorical and has values 0-4, 5-17, 18-44, 45-64, 65+; the order of the values of ageband is stored in the numeric variable _ageband_num_; _followup_ is a continuous variable storing the number of days the individual is in the study; and _exposure_ is a binary variable. We want to use Cube to store the descriptive statistics of this dataset, both across exposure strata, and in the total population.
 
 The exposure variable is a stratum and must be assigned as a dimension Exposure, with two levels: the first is _exposure_, and the second is obtained by including Exposure in the argument _computetotal_.
 
-To set counts of individuals we set an auxiliary variable N := 1, and to compute counts of individuals, mean and standard deviation of age, and median of followup time, we assign statistics as follows
+To set counts of individuals we generate an auxiliary variable N := 1, and to compute counts of individuals, mean and standard deviation of age, and median of followup time, we assign statistics as follows
 
 ```
 assigned_statistics <- vector(mode="list")
@@ -322,7 +322,7 @@ assigned_statistics[["age"]] <- c("mean","sd")
 assigned_statistics[["followup"]] <- "median"
 ```
 
-To compute distribution of the catagorical variables _ageband_ and _gender_, we consider themselves as dimensions, in this case with two levels. We want to describe the proportion of males and the proportion of females both the whole population and across strata of exposure.
+To compute distribution of the catagorical variables _ageband_ and _gender_, we consider themselves as dimensions, in this case with two levels. We want to describe the proportion of males and the proportion of females in the higher lavel, and the proportion of each ageband in its corresponding higher level, and here is the syntax to do so.
 
 ```
 proportion_rule <- vector(mode="list")
