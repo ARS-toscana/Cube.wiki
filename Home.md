@@ -66,7 +66,7 @@ The Third dimension is Gender and has two levels.  The minimum level is stored i
 
 Let's consider the case when in the example above, we apply 'sum' to the measure N. The output will be the following
 
-| N   | Geography-label | CalendarTime-label | Gender-label | Geography-level_order | CalendarTime-level_order | Gender-level_order |
+| N   | Geography_LabelValue | CalendarTime_LabelValue | Gender_LabelValue | Geography_LevelOrder | CalendarTime_LevelOrder | Gender_LevelOrder |
 |-----|-----------------|--------------------|--------------|-----------------|--------------------|--------------|
 | 15  | New York        | 2020               | F            | 1               | 1                  | 1            |
 | 31  | New York        | 2020               | M            | 1               | 1                  | 1            |
