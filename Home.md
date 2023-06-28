@@ -88,15 +88,15 @@ Let's consider the case when in the example above, we apply 'sum' to the measure
 
 More in general, the output will contain
 * aggregated measure(s); note that each input measure can be aggregated in one or more different ways (e.g, both mean and standard deviation). If only one statitics is computed, the output measures have the same name of the input measures. Otherwise, it has the name of the statistics followed by the name of the measure, e.g., the mean of the variable age is called <i>mean_age</i>
-* label of each dimension, named <i>dimension</i>-label: this variable contains values that can be displayed in a table
-* order of the level within the hierarchy of each dimension, named <i>dimension</i>-level_order: this variable contains the the order that the level of aggregation has in the hierarchy of the dimension. The variable is integer and the maximum order is indicated with 99.
+* label of each dimension, named <i>dimension</i>_LabelValue: this variable contains values that can be displayed in a table
+* order of the level within the hierarchy of each dimension, named <i>dimension</i>_LevelOrder: this variable contains the the order that the level of aggregation has in the hierarchy of the dimension. The variable is integer and the maximum order is indicated with 99.
 
 As an option, the output may also contain
 * auxiliary variables, useful to format tables of results:  
-   * order of the values of <i>dimension</i>-label, within each level of its dimension: this is numeric variable named <i>dimension</i>-value_order
-   * names of the levels of each dimension, named <i>dimension</i>-level_name
-   * labels of the levels of each dimension, named <i>dimension</i>-level_label 
-* proportions: as an option, counts of the lower level(s) of a dimensions are computed as a proportion within specified higher level(s): the variable prop_<i>dimension</i> _ <i>varcount</i> _ <i>order-level</i> contains the sum of <i>varcount</i> calculated as a proportion of the level <i>order-level</i> in the dimension <i>dimension</i>, see Example 2 below.
+   * order of the values of <i>dimension</i>_LabelOrder, within each level of its dimension: this is numeric variable named <i>dimension</i>-value_order
+   * names of the levels of each dimension, named <i>dimension</i>_LevelName
+   * labels of the levels of each dimension, named <i>dimension</i>_LevelLabel 
+* proportions: as an option, counts of the lower level(s) of a dimensions are computed as a proportion within specified higher level(s): the variable prop_<i>dimension</i> _ <i>varcount</i> _ <i>LevelOrder</i> contains the sum of <i>varcount</i> calculated as a proportion of the level <i>LevelOrder</i> in the dimension <i>dimension</i>, see Example 2 below.
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/Cube/wiki#contents)
 
