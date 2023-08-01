@@ -9,13 +9,13 @@
 
 ## Context
 
-The term ‘cube’ refers to the notion of  [OLAP cube](https://en.wikipedia.org/wiki/OLAP_cube). ‘OLAP’ is the acronym of On-Line Analytical Processing. In this context, a _dimension_ is a set of variables in hierarchical order. The set of variables in a dimension are called its <i>levels</i>. For instance, a geographical dimension can contain 3 levels: city, country, continent; the dimension of “age” may contain 4 levels: age, age bands of 5 years, age bands of  10 years, all ages; the gender dimension contains two levels: genders separated, and all genders. In this example, the minimum level of each dimension is captured by a corresponding variable, and each of the dimensions has associated as many variables as their levels.
+The term ‘cube’ refers to the notion of  [OLAP cube](https://en.wikipedia.org/wiki/OLAP_cube). ‘OLAP’ is the acronym of On-Line Analytical Processing. Cosider a dataset including multiple variables. In this dataset, a _dimension_ is a set of variables in hierarchical order, from the minumum, which the most granular, to the maximum, which is the most aggregated: each value of a lower level is uniquely assigned to one value in the upper level. The set of variables in a dimension are called its <i>levels</i>. For instance, a geographical dimension can contain 3 levels: city, country, continent; the dimension of “age” may contain 4 levels: age, age bands of 5 years, age bands of  10 years, all ages; the gender dimension contains two levels: genders separated, and all genders. In this example, the minimum level of each dimension is captured by a corresponding variable, and each of the dimensions has associated as many variables as their levels.
 
 This function is designed to aggregate numeric data, called _measures_, over all combinations of levels of dimensions. The aggregation is performed using summary statistics. 
 
 ## Purpose
 
-Cube takes as input a dataset with measures labelled with a combination of the minimum levels of a set of predefined dimensions. Dimensions may be numeric or character variables. The function applies summary statistics (sum, mean, ...) to specified numeric columns. Summary statistics are computed over all the permutations of all levels of the dimensions, thus generating partial statistics.
+Cube takes as input a dataset with measures labelled with a combination of the minimum levels of a set of predefined dimensions. The levels of a dimension may be numeric or character variables. The function applies summary statistics (sum, mean, ...) to specified numeric columns. Summary statistics are computed over all the permutations of all levels of the dimensions, thus generating partial statistics.
 
 The output dataset also contains indicators of the levels of aggregation of each dimension.
 
@@ -25,11 +25,13 @@ The function can also be used to produce an archive of descriptive statistics of
 
 ## Structure of input data
 
-The input dataset contains two types of columns
-* minimum level of each dimension
+The input dataset contains at least two types of columns
+* minimum level of each dimension (that is, the variable which is the most granular in each dimension)
 * measures (numerical variables) to which the statistics are to be applied
 
-The hierarchy of each dimension may be specified in the data as well, otherwise it may be specified in a separate dataset, or in a list of list. In this example, we have one measure, N, and three dimensions: Geography, Calendar Time, and Gender.
+The hierarchy of each dimension may be included in the input dataset as well, otherwise it may be specified in a separate dataset, or in a 2-levels R list. The choice depends on what is more practical for the user, and we will see some examples.
+
+In this example, we have one measure, N, and three dimensions: Geography, Calendar Time, and Gender.
 
 | N   | Location  | Country | Continent | Year |  Gender |
 |-----|-----------|------|------|------|--------|
@@ -51,12 +53,12 @@ We must specify the hierarchy for the three dimensions.
 
 <i>Geography</i>
 
-The first dimension is Geography, it is a categorical variable, and has three levels. The minimum level is stored in the dataset in the variable Location. The second level is stored in the dataset in the variable Country and has three values: Canada, US and France. 
+The first dimension is Geography, it has three levels, all categorical. The minimum level is stored in the dataset in the variable Location. The second level is stored in the dataset in the variable Country and has three values: Canada, US and France. 
 The third level is stored in the variable Continent and has two values: North America and Europe
 
 <i>Calendar Time</i>
 
-The second dimension is Calendar Time, and has two levels.  The minimum level is stored in the dataset in the variable Year, whic is a numeric variable. The second level is to be called 'FiveYearPeriod', and includes one value: 2020-2024. This dimension is not stored in the dataset, but must be assigned with a rule that establishes the intervals to categorise the numerical variable Year.
+The second dimension is Calendar Time, and has two levels.  The minimum level is stored in the dataset in the variable Year, whic is a numeric variable. The second level is to be called 'FiveYearPeriod', and includes one value: 2020-2024. This level is not stored in the dataset, but must be assigned with a rule that establishes the intervals to categorise the numerical variable Year.
 
 <i>Gender</i>
 
@@ -106,7 +108,7 @@ Note that in the input dataset, the minimum levels of each dimension may not be 
 
 In the output, the set of variables <i>dimension</i>-label are a primary key <i>within strata of the variables</i> <i>dimension</i>-level_order. Indeed, the same value may appear in different levels of a dimension. One example is when a province has the same name as its main city (e.g., the province of Utrecht in the Netherlands has the same name as its main city, Utrecht).
 
-When a dimension has its levels stored in the dataset, the function will check that the levels do form indeed a dimension, that is, that each value of one dimension is uniquely assigned to one value in the next dimension. If this is not the case, the function will throw an error <i>"The assigned dimension XXXX is not a dimension, because values YYYY of the level ZZZZ are not uniquely assigned to one value in the next level WWWW".</i>
+When a dimension has its levels stored in the dataset, the function will check that the levels do form indeed a dimension, that is, that each value of one level is uniquely assigned to one value in the next level. If this is not the case, the function will throw an error <i>"The assigned dimension XXXX is not a dimension, because values YYYY of the level ZZZZ are not uniquely assigned to one value in the next level WWWW".</i>
 
 The user may want to specify how the values of a specific  level should be ordered in the output. The variables containing such order must be included in the input data and are assigned in the argument _order_.
 ...
