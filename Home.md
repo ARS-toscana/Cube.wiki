@@ -242,6 +242,12 @@ proportion_rule <- vector(mode="list")
 proportion_rule[["Geography"]][["N"]] <- 99
 proportion_rule[["Gender"]][["N"]] <- 99
 ```
+<i>summary_threshold (optional)</i>
+
+Integer. Create a secondary data.frame called "summary_threshold" and saved in the global environment. All the measures defined in the parameter "measures" will be censored using the number defined here. g.e. if summary_threshold = 5 all records with measures <5 and >0 will be recoded as "<5". 0 will be left as 0
+```
+summary_threshold  = 5
+```
 
 <i>label</i> 
 
